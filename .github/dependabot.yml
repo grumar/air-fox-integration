@@ -1,0 +1,16 @@
+# Keeps the versions of GitHub Actions used in .github/workflows up to date.
+# The integration itself has no Python requirements, so there is nothing else to watch.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "CI"
