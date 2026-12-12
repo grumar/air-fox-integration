@@ -10,7 +10,5 @@ updates:
       github-actions:
         patterns:
           - "*"
-    labels:
-      - "dependencies"
     commit-message:
       prefix: "CI"
