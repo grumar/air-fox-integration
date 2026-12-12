@@ -1,0 +1,12 @@
+{
+  "domain": "air_fox",
+  "name": "Air-Fox",
+  "codeowners": ["@grumar"],
+  "config_flow": true,
+  "documentation": "https://github.com/grumar/air-fox-integration",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/grumar/air-fox-integration/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

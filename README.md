@@ -1,96 +1,71 @@
-# Air Fox Integration
+# Air-Fox for Home Assistant
 
-[![GitHub Release][releases-shield]][releases]
-[![GitHub Activity][commits-shield]][commits]
-[![License][license-shield]](LICENSE)
+[![Validate](https://github.com/grumar/air-fox-integration/actions/workflows/validate.yaml/badge.svg)](https://github.com/grumar/air-fox-integration/actions/workflows/validate.yaml)
+[![hassfest](https://github.com/grumar/air-fox-integration/actions/workflows/hassfest.yaml/badge.svg)](https://github.com/grumar/air-fox-integration/actions/workflows/hassfest.yaml)
+[![GitHub Release](https://img.shields.io/github/release/grumar/air-fox-integration.svg)](https://github.com/grumar/air-fox-integration/releases)
 
-[![pre-commit][pre-commit-shield]][pre-commit]
-[![Black][black-shield]][black]
+Air quality from [Foxytech](https://air-fox.pl) measuring stations in Poland (air-fox.pl): PM1, PM2.5, PM10, temperature, humidity, pressure and the air quality index.
 
-[![hacs][hacsbadge]][hacs]
-[![Project Maintenance][maintenance-shield]][user_profile]
-[![BuyMeCoffee][buymecoffeebadge]][buymecoffee]
-
-[![Discord][discord-shield]][discord]
-[![Community Forum][forum-shield]][forum]
-
-**TO BE REMOVED: If you need help, as a developer, to use this custom component tempalte,
-please look at the [User Guide in the Cookiecutter documentation](https://cookiecutter-homeassistant-custom-component.readthedocs.io/en/stable/quickstart.html)**
-
-**This component will set up the following platforms.**
-
-| Platform        | Description                                                               |
-| --------------- | ------------------------------------------------------------------------- |
-| `binary_sensor` | Show something `True` or `False`.                                         |
-| `sensor`        | Show info from Air Fox Integration API. |
-| `switch`        | Switch something `True` or `False`.                                       |
-
-![example][exampleimg]
+No account or API key is needed. Pick a station from a list sorted by distance from your home.
 
 ## Installation
 
-1. Using the tool of choice open the directory (folder) for your HA configuration (where you find `configuration.yaml`).
-2. If you do not have a `custom_components` directory (folder) there, you need to create it.
-3. In the `custom_components` directory (folder) create a new folder called `air_fox_integration`.
-4. Download _all_ the files from the `custom_components/air_fox_integration/` directory (folder) in this repository.
-5. Place the files you downloaded in the new directory (folder) you created.
-6. Restart Home Assistant
-7. In the HA UI go to "Configuration" -> "Integrations" click "+" and search for "Air Fox Integration"
+### Marketplace (Home Assistant 2026.11 or later)
 
-Using your HA configuration directory (folder) as a starting point you should now also have this:
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=grumar&repository=air-fox-integration&category=integration)
 
-```text
-custom_components/air_fox_integration/translations/en.json
-custom_components/air_fox_integration/translations/fr.json
-custom_components/air_fox_integration/translations/nb.json
-custom_components/air_fox_integration/translations/sensor.en.json
-custom_components/air_fox_integration/translations/sensor.fr.json
-custom_components/air_fox_integration/translations/sensor.nb.json
-custom_components/air_fox_integration/translations/sensor.nb.json
-custom_components/air_fox_integration/__init__.py
-custom_components/air_fox_integration/api.py
-custom_components/air_fox_integration/binary_sensor.py
-custom_components/air_fox_integration/config_flow.py
-custom_components/air_fox_integration/const.py
-custom_components/air_fox_integration/manifest.json
-custom_components/air_fox_integration/sensor.py
-custom_components/air_fox_integration/switch.py
-```
+Until the repository is in the default catalog, add it as a custom repository: **Settings → Marketplace → ⋮ → Custom repositories**, URL `https://github.com/grumar/air-fox-integration`, type **Integration**.
 
-## Configuration is done in the UI
+### Manual
 
-<!---->
+Copy `custom_components/air_fox` into the `custom_components` folder of your Home Assistant configuration and restart Home Assistant.
 
-## Contributions are welcome!
+## Configuration
 
-If you want to contribute to this please read the [Contribution guidelines](CONTRIBUTING.md)
+**Settings → Devices & services → Add integration → Air-Fox**, then choose a station. You can add several stations.
 
-## Credits
+If you know the station number (the number in the station's link on air-fox.pl), you can type it instead of picking from the list.
 
-This project was generated from [@oncleben31](https://github.com/oncleben31)'s [Home Assistant Custom Component Cookiecutter](https://github.com/oncleben31/cookiecutter-homeassistant-custom-component) template.
+## Entities
 
-Code template was mainly taken from [@Ludeeus](https://github.com/ludeeus)'s [integration_blueprint][integration_blueprint] template
+Each station is one device with these sensors, as far as the station reports them:
 
----
+| Sensor | Unit |
+| --- | --- |
+| Air quality index | very good, good, moderate, sufficient, bad, very bad |
+| PM1 | µg/m³ |
+| PM2.5 | µg/m³ |
+| PM10 | µg/m³ |
+| Temperature | °C |
+| Humidity | % |
+| Atmospheric pressure | hPa |
 
-[integration_blueprint]: https://github.com/custom-components/integration_blueprint
-[black]: https://github.com/psf/black
-[black-shield]: https://img.shields.io/badge/code%20style-black-000000.svg?style=for-the-badge
-[buymecoffee]: https://www.buymeacoffee.com/grumar
-[buymecoffeebadge]: https://img.shields.io/badge/buy%20me%20a%20coffee-donate-yellow.svg?style=for-the-badge
-[commits-shield]: https://img.shields.io/github/commit-activity/y/grumar/air-fox-integration.svg?style=for-the-badge
-[commits]: https://github.com/grumar/air-fox-integration/commits/main
-[hacs]: https://hacs.xyz
-[hacsbadge]: https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge
-[discord]: https://discord.gg/Qa5fW2R
-[discord-shield]: https://img.shields.io/discord/330944238910963714.svg?style=for-the-badge
-[exampleimg]: example.png
-[forum-shield]: https://img.shields.io/badge/community-forum-brightgreen.svg?style=for-the-badge
-[forum]: https://community.home-assistant.io/
-[license-shield]: https://img.shields.io/github/license/grumar/air-fox-integration.svg?style=for-the-badge
-[maintenance-shield]: https://img.shields.io/badge/maintainer-%40grumar-blue.svg?style=for-the-badge
-[pre-commit]: https://github.com/pre-commit/pre-commit
-[pre-commit-shield]: https://img.shields.io/badge/pre--commit-enabled-brightgreen?style=for-the-badge
-[releases-shield]: https://img.shields.io/github/release/grumar/air-fox-integration.svg?style=for-the-badge
-[releases]: https://github.com/grumar/air-fox-integration/releases
-[user_profile]: https://github.com/grumar
+Data is refreshed every 10 minutes. When a station sends no data ("Brak danych" on air-fox.pl), its sensors show as unknown.
+
+Only Foxytech stations are offered. The GIOŚ stations shown on the air-fox.pl map are covered by the built-in [GIOŚ integration](https://www.home-assistant.io/integrations/gios/).
+
+## How it works
+
+air-fox.pl has no public API. Its web app reads a short-lived token from the home page and sends it with every request. The integration does the same: it reads the token, caches it, and fetches a new one when the service rejects it. If air-fox.pl changes its website, the integration may stop working until it is updated.
+
+## Moving from a REST/scrape setup
+
+If you used the `rest` sensors with a token scraped from `#testId`, you can remove after setting up this integration:
+
+- the `scrape` sensor for the token and any automation that refreshed it,
+- the `rest` resource for `api/station/...`.
+
+The new entities have different IDs, so update dashboards and automations that used the old ones.
+
+## Releasing (maintainers)
+
+Versions follow `MAJOR.MINOR.PATCH`. The tag is the bare version (no `v`) and always equals `version` in `custom_components/air_fox/manifest.json`.
+
+- **From GitHub:** Actions → Release → Run workflow → enter the version (e.g. `1.1.0`, or `1.2.0-beta.1` for a pre-release). The workflow updates `manifest.json`, commits, tags and publishes the release with generated notes and `air_fox.zip`.
+- **From the command line:** set the version in `manifest.json`, commit and push, then `git tag 1.1.0 && git push origin 1.1.0`. The workflow refuses to publish if the tag and the manifest differ.
+
+Release notes are grouped by PR labels (`breaking`, `enhancement`, `bug`, `dependencies`); see `.github/release.yml`.
+
+## Disclaimer
+
+This is a community project. It is not affiliated with or endorsed by Foxytech or air-fox.pl.

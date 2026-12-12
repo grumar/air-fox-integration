@@ -1,40 +1,24 @@
 ---
-name: Issue
-about: Create a report to help us improve
+name: Bug report
+about: Something does not work as expected
+labels: bug
 ---
 
-<!-- Before you open a new issue, search through the existing issues to see if others have had the same problem.
+## Versions
 
-Issues not containing the minimum requirements will be closed:
+- Integration version (Settings → Devices & services → Air-Fox):
+- Home Assistant version:
 
-- Issues without a description (using the header is not good enough) will be closed.
-- Issues without debug logging will be closed.
-- Issues without configuration will be closed
+## Station
 
--->
+<!-- Station ID, e.g. 1394. Check whether air-fox.pl itself shows data for it. -->
 
-## Version of the custom_component
-
-<!-- If you are not using the newest version, download and try that before opening an issue
-If you are unsure about the version check the const.py file.
--->
-
-## Configuration
-
-```yaml
-Add your logs here.
-```
-
-## Describe the bug
-
-A clear and concise description of what the bug is.
+## What happened
 
 ## Debug log
 
-<!-- To enable debug logs check this https://www.home-assistant.io/components/logger/ -->
+<!-- Settings → Devices & services → Air-Fox → ⋮ → Enable debug logging, reproduce, then disable it to download the log. -->
 
 ```text
-
-Add your logs here.
 
 ```

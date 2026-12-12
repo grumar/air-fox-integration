@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wybierz stację Air-Fox",
+        "description": "Stacje są posortowane według odległości od Twojego domu. Możesz też wpisać numer stacji, na przykład 1394.",
+        "data": {
+          "station": "Stacja"
+        },
+        "data_description": {
+          "station": "Numer stacji to liczba w linku do stacji na air-fox.pl."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie udało się pobrać danych tej stacji z air-fox.pl.",
+      "invalid_station": "Wybierz stację z listy lub wpisz numer stacji."
+    },
+    "abort": {
+      "already_configured": "Ta stacja jest już skonfigurowana.",
+      "cannot_connect": "Nie udało się połączyć z air-fox.pl.",
+      "no_stations": "air-fox.pl nie zwrócił żadnych stacji Foxytech."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "quality_index": {
+        "name": "Indeks jakości powietrza",
+        "state": {
+          "very_good": "Bardzo dobry",
+          "good": "Dobry",
+          "moderate": "Umiarkowany",
+          "sufficient": "Dostateczny",
+          "bad": "Zły",
+          "very_bad": "Bardzo zły"
+        }
+      }
+    }
+  }
+}

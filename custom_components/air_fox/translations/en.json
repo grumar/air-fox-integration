@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose an Air-Fox station",
+        "description": "Stations are sorted by distance from your home. You can also type a station ID, for example 1394.",
+        "data": {
+          "station": "Station"
+        },
+        "data_description": {
+          "station": "The station ID is the number in the station's link on air-fox.pl."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not get data for this station from air-fox.pl.",
+      "invalid_station": "Enter a station from the list or a numeric station ID."
+    },
+    "abort": {
+      "already_configured": "This station is already configured.",
+      "cannot_connect": "Could not connect to air-fox.pl.",
+      "no_stations": "air-fox.pl returned no Foxytech stations."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "quality_index": {
+        "name": "Air quality index",
+        "state": {
+          "very_good": "Very good",
+          "good": "Good",
+          "moderate": "Moderate",
+          "sufficient": "Sufficient",
+          "bad": "Bad",
+          "very_bad": "Very bad"
+        }
+      }
+    }
+  }
+}
